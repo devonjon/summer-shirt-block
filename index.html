@@ -632,6 +632,61 @@
 
     .toast.show { opacity: 1; }
 
+    /* Warm-up & Primer pills */
+    .warmup-card {
+      background: linear-gradient(180deg, rgba(56,189,248,0.08), rgba(20,25,35,0.98));
+      border-color: rgba(56,189,248,0.28);
+    }
+
+    .warmup-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .primer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 8px;
+      padding: 6px 8px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 10px;
+    }
+
+    .primer-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
+      margin-right: 2px;
+    }
+
+    .primer-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primer-pill.done {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: line-through;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -685,6 +740,14 @@
           <button type="button" class="link-btn" id="btnPrefill">Fill target weights</button>
           <button type="button" class="link-btn" id="btnResetDraft" style="color: var(--muted);">Clear</button>
         </div>
+      </div>
+
+      <div class="card warmup-card" id="warmupCard">
+        <div class="warmup-head">
+          <span>3-Min Upper Warm-Up (tap as you go)</span>
+          <span style="font-size:11px; color:var(--muted); font-weight:500;">Skip if already warm</span>
+        </div>
+        <div class="status-row" id="warmupPills"></div>
       </div>
 
       <div id="exerciseList"></div>
@@ -752,6 +815,12 @@
       const STORAGE_PREFS = "ssb_prefs_v1";
       const BLOCK_TARGET = 12;
 
+      const WARMUP_STEPS = [
+        "Arm circles × 15",
+        "Band pull-aparts / light face pulls × 15",
+        "Easy push-ups × 10"
+      ];
+
       const PROGRAM = {
         A: {
           short: "Chest · Width · Neck",
@@ -763,6 +832,7 @@
               unit: "kg/s",
               tag: "COMPOUND",
               target: "Top 40–42.5 × 8–12 · Back-off 32.5–35 × 12–15",
+              primers: ["20 × 10", "30 × 5", "35 × 2"],
               restSec: 150,
               sets: [
                 { label: "Top", kg: "40", reps: "", rir: "", targetKg: "40", targetReps: "8-12", hasRir: true },
@@ -775,6 +845,7 @@
               unit: "kg/s",
               tag: "COMPOUND",
               target: "Top 50–52.5 × 8–12 · Back-off 40 × 12–15",
+              primers: ["25 × 10", "40 × 5"],
               restSec: 150,
               sets: [
                 { label: "Top", kg: "50", reps: "", rir: "", targetKg: "50", targetReps: "8-12", hasRir: true },
@@ -838,7 +909,7 @@
               unit: "kg",
               tag: "FINISHER",
               target: "2 × 15–25",
-              cue: "Smooth reps, 5 kg plate wrapped in towel on forehead. Stop 3+ RIR Week 1 — never train to failure.",
+              cue: "Do 5–8 slow bodyweight chin tucks first, then 5 kg plate wrapped in towel. Stop 3+ RIR Week 1 — never train to failure.",
               restSec: 60,
               sets: [
                 { label: "Set 1", kg: "5", reps: "", rir: "", targetKg: "5", targetReps: "15-25", hasRir: false },
@@ -857,6 +928,7 @@
               unit: "kg/s",
               tag: "COMPOUND",
               target: "Top 32.5–35 × 8–12 · Back-off 27.5 × 12–15",
+              primers: ["15 × 10", "25 × 5", "30 × 2"],
               restSec: 150,
               sets: [
                 { label: "Top", kg: "32.5", reps: "", rir: "", targetKg: "32.5", targetReps: "8-12", hasRir: true },
@@ -870,6 +942,7 @@
               unit: "kg",
               tag: "COMPOUND",
               target: "Top 40 × 8–12 · Back-off 30 × 12–15",
+              primers: ["20 × 10", "30 × 5"],
               restSec: 150,
               sets: [
                 { label: "Top", kg: "40", reps: "", rir: "", targetKg: "40", targetReps: "8-12", hasRir: true },
@@ -883,6 +956,7 @@
               unit: "kg",
               tag: "COMPOUND",
               target: "2 × 8–12 (if DBs, scout with 22–24 kg)",
+              primers: ["Feeler ~60% × 6–8"],
               restSec: 120,
               sets: [
                 { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "", targetReps: "8-12", hasRir: true },
@@ -954,6 +1028,7 @@
               unit: "kg",
               tag: "COMPOUND",
               target: "Top × 8–12 · Back-off × 12–15",
+              primers: ["~50% × 10", "~75% × 5", "~85% × 2"],
               restSec: 150,
               sets: [
                 { label: "Top", kg: "", reps: "", rir: "", targetKg: "", targetReps: "8-12", hasRir: true },
@@ -967,6 +1042,7 @@
               unit: "kg/s",
               tag: "COMPOUND",
               target: "2 × 10–12 (elbow-friendly swap for pull-ups)",
+              primers: ["25 × 8", "35 × 4"],
               restSec: 120,
               sets: [
                 { label: "Set 1", kg: "45", reps: "", rir: "", targetKg: "45", targetReps: "10-12", hasRir: true },
@@ -1312,6 +1388,23 @@
           p.classList.toggle("selected", p.dataset.val === (draft.joint || "OK"));
         });
 
+        draft.warmup = draft.warmup || {};
+        const warmupWrap = document.getElementById("warmupPills");
+        warmupWrap.innerHTML = "";
+        WARMUP_STEPS.forEach((step, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "primer-pill" + (draft.warmup[idx] ? " done" : "");
+          b.textContent = (draft.warmup[idx] ? "✓ " : "") + step;
+          b.addEventListener("click", () => {
+            draft.warmup[idx] = !draft.warmup[idx];
+            saveJSON(STORAGE_DRAFTS, drafts);
+            b.classList.toggle("done", !!draft.warmup[idx]);
+            b.textContent = (draft.warmup[idx] ? "✓ " : "") + step;
+          });
+          warmupWrap.appendChild(b);
+        });
+
         const list = document.getElementById("exerciseList");
         list.innerHTML = "";
 
@@ -1376,6 +1469,30 @@
             cue.className = "cue-text";
             cue.textContent = exDef.cue;
             card.appendChild(cue);
+          }
+
+          if (exDef.primers && exDef.primers.length) {
+            exState.primersDone = exState.primersDone || {};
+            const pBox = document.createElement("div");
+            pBox.className = "primer-box";
+            const pLbl = document.createElement("span");
+            pLbl.className = "primer-lbl";
+            pLbl.textContent = "Primer:";
+            pBox.appendChild(pLbl);
+            exDef.primers.forEach((pText, pIdx) => {
+              const pb = document.createElement("button");
+              pb.type = "button";
+              pb.className = "primer-pill" + (exState.primersDone[pIdx] ? " done" : "");
+              pb.textContent = (exState.primersDone[pIdx] ? "✓ " : "") + pText;
+              pb.addEventListener("click", () => {
+                exState.primersDone[pIdx] = !exState.primersDone[pIdx];
+                saveJSON(STORAGE_DRAFTS, drafts);
+                pb.classList.toggle("done", !!exState.primersDone[pIdx]);
+                pb.textContent = (exState.primersDone[pIdx] ? "✓ " : "") + pText;
+              });
+              pBox.appendChild(pb);
+            });
+            card.appendChild(pBox);
           }
 
           if (last) {
