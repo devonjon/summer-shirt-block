@@ -721,7 +721,7 @@
           </div>
           <div class="field">
             <label for="sessionBw">BW (kg)</label>
-            <input type="number" step="0.1" inputmode="decimal" id="sessionBw" placeholder="kg" />
+            <input type="text" inputmode="decimal" id="sessionBw" placeholder="kg" />
           </div>
         </div>
         <div class="field" style="margin-bottom: 8px;">
@@ -751,6 +751,8 @@
       </div>
 
       <div id="exerciseList"></div>
+
+      <button type="button" class="mini-btn" id="btnAddCustomEx" style="width:100%; padding:10px; margin-bottom:11px;">+ Add custom exercise (busy-gym swap)</button>
 
       <div class="card">
         <div class="field">
@@ -857,12 +859,12 @@
               name: "Cable Lateral Raise",
               unit: "kg",
               tag: "ISOLATION",
-              target: "3 × 12–15 (side delt width)",
+              target: "3 × 12–15 @ 5 kg (side delt width)",
               restSec: 75,
               sets: [
-                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: false },
-                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: false },
-                { label: "Set 3", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: false }
+                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "5", targetReps: "12-15", hasRir: false },
+                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "5", targetReps: "12-15", hasRir: false },
+                { label: "Set 3", kg: "", reps: "", rir: "", targetKg: "5", targetReps: "12-15", hasRir: false }
               ]
             },
             {
@@ -951,16 +953,16 @@
             },
             {
               id: "incline_press",
-              name: "Iso-Lat Incline Press",
-              variants: ["Iso-Lat Incline Press", "Smith Incline Press", "30° Incline DB Press"],
+              name: "Feet-Elevated Push-Ups (60cm)",
+              variants: ["Feet-Elevated Push-Ups (60cm)", "Smith Incline Press", "30° Incline DB Press", "Iso-Lat Chest Press"],
               unit: "kg",
               tag: "COMPOUND",
-              target: "2 × 8–12 (if DBs, scout with 22–24 kg)",
-              primers: ["Feeler ~60% × 6–8"],
+              target: "2–3 × 8–15 (1–2 RIR; BW or loaded)",
+              primers: ["Easy push-ups × 8"],
               restSec: 120,
               sets: [
-                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "", targetReps: "8-12", hasRir: true },
-                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "", targetReps: "8-12", hasRir: true }
+                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "0", targetReps: "10-14", hasRir: true },
+                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "0", targetReps: "10-14", hasRir: true }
               ]
             },
             {
@@ -968,12 +970,12 @@
               name: "Cable Lateral Raise",
               unit: "kg",
               tag: "ISOLATION",
-              target: "3 × 12–15",
+              target: "3 × 12–15 @ 5 kg",
               restSec: 75,
               sets: [
-                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: false },
-                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: false },
-                { label: "Set 3", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: false }
+                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "5", targetReps: "12-15", hasRir: false },
+                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "5", targetReps: "12-15", hasRir: false },
+                { label: "Set 3", kg: "", reps: "", rir: "", targetKg: "5", targetReps: "12-15", hasRir: false }
               ]
             },
             {
@@ -1008,11 +1010,11 @@
               name: "Heavy Shrugs (DB / Machine)",
               unit: "kg",
               tag: "OPTIONAL",
-              target: "2 × 10–15 (strapless = bonus grip/yoke)",
+              target: "2 × 12–15 @ 55–60 kg (strapless = bonus grip)",
               restSec: 75,
               sets: [
-                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "", targetReps: "10-15", hasRir: false },
-                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "", targetReps: "10-15", hasRir: false }
+                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "60", targetReps: "12-15", hasRir: false },
+                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "60", targetReps: "12-15", hasRir: false }
               ]
             }
           ]
@@ -1023,16 +1025,16 @@
           exercises: [
             {
               id: "incline_press",
-              name: "Iso-Lat Incline Press",
-              variants: ["Iso-Lat Incline Press", "Smith Incline Press", "30° Incline DB Press"],
+              name: "Feet-Elevated Push-Ups (60cm)",
+              variants: ["Feet-Elevated Push-Ups (60cm)", "Smith Incline Press", "30° Incline DB Press", "Iso-Lat Chest Press"],
               unit: "kg",
               tag: "COMPOUND",
-              target: "Top × 8–12 · Back-off × 12–15",
-              primers: ["~50% × 10", "~75% × 5", "~85% × 2"],
-              restSec: 150,
+              target: "Top × 8–14 · Back-off × 12–15 (1–2 RIR)",
+              primers: ["~50% × 10", "~75% × 5"],
+              restSec: 120,
               sets: [
-                { label: "Top", kg: "", reps: "", rir: "", targetKg: "", targetReps: "8-12", hasRir: true },
-                { label: "Back-off", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: true }
+                { label: "Top", kg: "", reps: "", rir: "", targetKg: "0", targetReps: "10-14", hasRir: true },
+                { label: "Back-off", kg: "", reps: "", rir: "", targetKg: "0", targetReps: "10-14", hasRir: true }
               ]
             },
             {
@@ -1054,12 +1056,12 @@
               name: "Cable Lateral Raise",
               unit: "kg",
               tag: "ISOLATION",
-              target: "3 × 12–15",
+              target: "3 × 12–15 @ 5 kg",
               restSec: 75,
               sets: [
-                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: false },
-                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: false },
-                { label: "Set 3", kg: "", reps: "", rir: "", targetKg: "", targetReps: "12-15", hasRir: false }
+                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "5", targetReps: "12-15", hasRir: false },
+                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "5", targetReps: "12-15", hasRir: false },
+                { label: "Set 3", kg: "", reps: "", rir: "", targetKg: "5", targetReps: "12-15", hasRir: false }
               ]
             },
             {
@@ -1067,12 +1069,12 @@
               name: "Cable Triceps Pushdown",
               unit: "kg",
               tag: "SUPERSET",
-              target: "3 × 10–14 (superset w/ Hammer Curl)",
+              target: "3 × 10–15 @ 15–17.5 kg (superset w/ Hammer Curl)",
               restSec: 75,
               sets: [
-                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "", targetReps: "10-14", hasRir: false },
-                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "", targetReps: "10-14", hasRir: false },
-                { label: "Set 3", kg: "", reps: "", rir: "", targetKg: "", targetReps: "10-14", hasRir: false }
+                { label: "Set 1", kg: "", reps: "", rir: "", targetKg: "15", targetReps: "12-15", hasRir: false },
+                { label: "Set 2", kg: "", reps: "", rir: "", targetKg: "15", targetReps: "12-15", hasRir: false },
+                { label: "Set 3", kg: "", reps: "", rir: "", targetKg: "15", targetReps: "12-15", hasRir: false }
               ]
             },
             {
@@ -1408,6 +1410,7 @@
         const list = document.getElementById("exerciseList");
         list.innerHTML = "";
 
+        // Ensure all programmed exercises exist in draft, while keeping any custom exercises appended at the end
         def.exercises.forEach((exDef, exIdx) => {
           if (!draft.exercises[exIdx]) {
             draft.exercises[exIdx] = {
@@ -1416,8 +1419,19 @@
               sets: exDef.sets.map(s => ({ label: s.label, kg: "", reps: "", rir: "", done: false, hasRir: s.hasRir }))
             };
           }
-          const exState = draft.exercises[exIdx];
-          if (prefs.variants[exDef.id]) {
+        });
+
+        draft.exercises.forEach((exState, exIdx) => {
+          const exDef = def.exercises[exIdx] || {
+            id: exState.id,
+            name: exState.name,
+            unit: "kg",
+            tag: "CUSTOM",
+            target: "Busy-gym swap",
+            restSec: 90,
+            sets: [{ label: "Set 1", targetKg: "", targetReps: "10-15", hasRir: false }]
+          };
+          if (prefs.variants[exDef.id] && exDef.variants && exDef.variants.includes(prefs.variants[exDef.id])) {
             exState.name = prefs.variants[exDef.id];
           }
           const last = findLastExercise(exDef.id);
@@ -1460,6 +1474,17 @@
               titleWrap.querySelector(".ex-title").textContent = sel.value;
             });
             head.appendChild(sel);
+          } else if (exState.custom) {
+            const rmBtn = document.createElement("button");
+            rmBtn.type = "button";
+            rmBtn.className = "btn-danger";
+            rmBtn.textContent = "Remove";
+            rmBtn.addEventListener("click", () => {
+              draft.exercises.splice(exIdx, 1);
+              saveJSON(STORAGE_DRAFTS, drafts);
+              renderLogView();
+            });
+            head.appendChild(rmBtn);
           }
 
           card.appendChild(head);
@@ -1521,20 +1546,23 @@
             lbl.textContent = s.label;
 
             const kgIn = document.createElement("input");
-            kgIn.type = "number";
-            kgIn.step = "0.5";
+            kgIn.type = "text";
             kgIn.inputMode = "decimal";
+            kgIn.autocomplete = "off";
             kgIn.className = "set-input";
             kgIn.placeholder = kgPh;
             kgIn.value = s.kg;
             kgIn.addEventListener("input", () => {
-              s.kg = kgIn.value;
+              const clean = kgIn.value.replace(",", ".");
+              if (clean !== kgIn.value) kgIn.value = clean;
+              s.kg = clean;
               saveJSON(STORAGE_DRAFTS, drafts);
             });
 
             const repIn = document.createElement("input");
-            repIn.type = "number";
+            repIn.type = "text";
             repIn.inputMode = "numeric";
+            repIn.autocomplete = "off";
             repIn.className = "set-input";
             repIn.placeholder = repPh;
             repIn.value = s.reps;
@@ -1544,14 +1572,16 @@
             });
 
             const rirIn = document.createElement("input");
-            rirIn.type = "number";
-            rirIn.step = "0.5";
+            rirIn.type = "text";
             rirIn.inputMode = "decimal";
+            rirIn.autocomplete = "off";
             rirIn.className = "set-input";
             rirIn.placeholder = s.hasRir ? "1-2" : "-";
             rirIn.value = s.rir;
             rirIn.addEventListener("input", () => {
-              s.rir = rirIn.value;
+              const clean = rirIn.value.replace(",", ".");
+              if (clean !== rirIn.value) rirIn.value = clean;
+              s.rir = clean;
               saveJSON(STORAGE_DRAFTS, drafts);
             });
 
@@ -1669,8 +1699,27 @@
       });
 
       document.getElementById("sessionBw").addEventListener("input", e => {
-        getDraft(activeDay).bw = e.target.value;
+        const clean = e.target.value.replace(",", ".");
+        if (clean !== e.target.value) e.target.value = clean;
+        getDraft(activeDay).bw = clean;
         saveJSON(STORAGE_DRAFTS, drafts);
+      });
+
+      document.getElementById("btnAddCustomEx").addEventListener("click", () => {
+        const name = prompt("Exercise name (e.g. Triceps Pushdowns, Feet-Elevated Push-Ups):");
+        if (!name || !name.trim()) return;
+        const draft = getDraft(activeDay);
+        draft.exercises.push({
+          id: "custom_" + Date.now(),
+          name: name.trim(),
+          custom: true,
+          sets: [
+            { label: "Set 1", kg: "", reps: "", rir: "", done: false, hasRir: false },
+            { label: "Set 2", kg: "", reps: "", rir: "", done: false, hasRir: false }
+          ]
+        });
+        saveJSON(STORAGE_DRAFTS, drafts);
+        renderLogView();
       });
 
       document.getElementById("sessionNotes").addEventListener("input", e => {
@@ -1692,11 +1741,13 @@
         const draft = getDraft(activeDay);
         const def = PROGRAM[activeDay];
         draft.exercises.forEach((ex, i) => {
+          const defEx = def.exercises[i];
+          if (!defEx) return;
           const last = findLastExercise(ex.id);
           ex.sets.forEach((s, j) => {
             if (s.kg !== "") return;
             const lastKg = last && last.ex.sets[j] ? last.ex.sets[j].kg : "";
-            const defSet = def.exercises[i].sets[j] || def.exercises[i].sets[0];
+            const defSet = defEx.sets[j] || defEx.sets[0];
             s.kg = lastKg || defSet.targetKg || "";
           });
         });
